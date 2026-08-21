@@ -130,9 +130,9 @@ func (a *App) Run(args []string) int {
 			err = a.runLegacy(args)
 			break
 		}
-		a.printUsage()
+		a.writeRegistryUsageTo(a.err)
 		fmt.Fprintf(a.err, "unknown command %q\n", args[0])
-		return exitGeneralError
+		return exitConfigError
 	}
 
 	if err != nil {

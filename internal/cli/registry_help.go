@@ -1,11 +1,19 @@
 package cli
 
-import sharedhelp "github.com/DishanRajapaksha/industrial-cli-kit/help"
+import (
+	"io"
+
+	sharedhelp "github.com/DishanRajapaksha/industrial-cli-kit/help"
+)
 
 func (a *App) writeRegistryUsage() {
-	_ = sharedhelp.Write(a.out, cliRegistry, sharedhelp.Options{
+	a.writeRegistryUsageTo(a.out)
+}
+
+func (a *App) writeRegistryUsageTo(w io.Writer) {
+	_ = sharedhelp.Write(w, cliRegistry, sharedhelp.Options{
 		Description: "opc-xml-da-cli is a script-friendly OPC XML-DA command-line client.",
-		Usage: []string{"opc-xml-da-cli [global flags] <command> [flags]"},
+		Usage:       []string{"opc-xml-da-cli [global flags] <command> [flags]"},
 		Examples: []string{
 			"opc-xml-da-cli status --profile local",
 			"opc-xml-da-cli browse --profile local --item-name Plant --depth 2",

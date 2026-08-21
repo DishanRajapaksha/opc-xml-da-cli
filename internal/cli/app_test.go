@@ -86,8 +86,8 @@ func TestCompletionsIncludeTUI(t *testing.T) {
 func TestRunUnknownCommand(t *testing.T) {
 	var out, err bytes.Buffer
 	code := NewApp(&out, &err).Run([]string{"nope"})
-	if code != exitGeneralError {
-		t.Fatalf("Run(nope) = %d, want %d", code, exitGeneralError)
+	if code != exitConfigError {
+		t.Fatalf("Run(nope) = %d, want %d", code, exitConfigError)
 	}
 	if !strings.Contains(err.String(), `unknown command "nope"`) {
 		t.Fatalf("stderr missing unknown command: %q", err.String())

@@ -374,11 +374,11 @@ type ArrayOfUnsignedLong struct {
 }
 
 type ArrayOfInt struct {
-	int []int32 `xml:"int,omitempty" json:"int,omitempty"`
+	Int []int32 `xml:"int,omitempty" json:"int,omitempty"`
 }
 
 type ArrayOfByte struct {
-	byte []int8 `xml:"byte,omitempty" json:"byte,omitempty"`
+	Byte []int8 `xml:"byte,omitempty" json:"byte,omitempty"`
 }
 
 type ArrayOfShort struct {

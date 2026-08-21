@@ -16,12 +16,12 @@ const (
 	FormatCSV   = shared.FormatCSV
 )
 
-func NormaliseFormat(value string) string                        { return shared.NormaliseFormat(value) }
-func ValidateSnapshotFormat(value string) error                  { return shared.ValidateSnapshotFormat(value) }
-func ValidateStreamFormat(value string) error                    { return shared.ValidateStreamFormat(value) }
-func WriteJSON(w io.Writer, value interface{}) error             { return shared.WriteJSON(w, value) }
-func WriteJSONLine(w io.Writer, value interface{}) error         { return shared.WriteJSONLine(w, value) }
-func WriteText(w io.Writer, value interface{}) error             { return shared.WriteText(w, value) }
+func NormaliseFormat(value string) string                { return shared.NormaliseFormat(value) }
+func ValidateSnapshotFormat(value string) error          { return shared.ValidateSnapshotFormat(value) }
+func ValidateStreamFormat(value string) error            { return shared.ValidateStreamFormat(value) }
+func WriteJSON(w io.Writer, value interface{}) error     { return shared.WriteJSON(w, value) }
+func WriteJSONLine(w io.Writer, value interface{}) error { return shared.WriteJSONLine(w, value) }
+func WriteText(w io.Writer, value interface{}) error     { return shared.WriteText(w, value) }
 func WriteTable(w io.Writer, headers []string, rows [][]string) error {
 	return shared.WriteTable(w, headers, rows)
 }
